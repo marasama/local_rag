@@ -74,10 +74,10 @@
 
 **Dosyalar:** `src/qdrant.ts`, `tests/qdrant.test.ts`
 
-- [ ] Qdrant testleri yazılacak
-- [ ] `qdrant.ts` implement edilecek (koleksiyon oluşturma, upsert, search, kategori filtreleme)
-- [ ] Testler PASS olacak (Qdrant çalışır durumda olmalı)
-- [ ] Commit
+- [x] Qdrant testleri yazılacak
+- [x] `qdrant.ts` implement edilecek (koleksiyon oluşturma, upsert, search, kategori filtreleme)
+- [x] Testler PASS olacak (Qdrant çalışır durumda olmalı)
+- [x] Commit
 
 ## Task 7: Ingestion Tracker
 

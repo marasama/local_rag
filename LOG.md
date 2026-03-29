@@ -84,3 +84,10 @@
 **Dosyalar:** `tests/embedder.test.ts`, `src/embedder.ts`
 **Değişiklik:** TDD akışına uygun olarak embedder testleri yazıldı ve fail alındı. `embedder.ts` içerisinde tekli ve toplu (batch) vektör oluşturma fonksiyonları Ollama client (`mxbai-embed-large`) kullanılarak implement edildi. Testlerin tümü başarıyla (PASS) geçti.
 **Durum:** ✅ Başarılı
+
+## 2026-03-29 23:54 — Qdrant Client Geliştirmesi
+**Task:** Task 6 — Qdrant Client
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `tests/qdrant.test.ts`, `src/qdrant.ts`
+**Değişiklik:** TDD akışına uygun olarak once test senaryoları yazıldı. Daha sonra `setupQdrant`, `upsertPoints` ve `searchPoints` (kategori filtreli) fonksiyonları implement edildi. Bütün testler başarıyla (PASS) geçti.
+**Durum:** ✅ Başarılı
