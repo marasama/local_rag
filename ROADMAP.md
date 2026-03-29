@@ -56,10 +56,10 @@
 
 **Dosyalar:** `src/metadata.ts`, `tests/metadata.test.ts`
 
-- [ ] Metadata testleri yazılacak
-- [ ] `metadata.ts` implement edilecek (kategori, alt kategori, yazar, başlık)
-- [ ] Testler PASS olacak
-- [ ] Commit
+- [x] Metadata testleri yazılacak
+- [x] `metadata.ts` implement edilecek (kategori, alt kategori, yazar, başlık)
+- [x] Testler PASS olacak
+- [x] Commit
 
 ## Task 5: Ollama Embedding Client
 

@@ -70,3 +70,10 @@
 **Dosyalar:** `tsconfig.json`, `tests/chunker.test.ts`, `src/chunker.ts`
 **Değişiklik:** TDD akışına uygun olarak chunker testleri yazıldı ve fail alındı. `chunker.ts` çift yeni satır, yeni satır, nokta veya boşlukları baz alarak metni bölme mantığıyla implement edildi. Type error (`node:fs/promises`) çözümü için `tsconfig.json`'a `types: ["node"]` eklendi. Bütün testler başarıyla geçti.
 **Durum:** ✅ Başarılı
+
+## 2026-03-29 23:00 — Metadata Çıkarıcı (Metadata Extractor) Geliştirmesi
+**Task:** Task 4 — Metadata Çıkarıcı
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `tests/metadata.test.ts`, `src/metadata.ts`
+**Değişiklik:** TDD akışına uygun olarak metadata testleri yazıldı ve fail alındı. `metadata.ts` dosyasında doküman kategorisi ve alt kategorinin path `notlar/` klasörüne göre relative olarak bulunmasını ve yazar/başlık çıkarma mantığını içeren özellik implement edildi. Bütün testler başarıyla geçti.
+**Durum:** ✅ Başarılı
