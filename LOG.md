@@ -77,3 +77,10 @@
 **Dosyalar:** `tests/metadata.test.ts`, `src/metadata.ts`
 **Değişiklik:** TDD akışına uygun olarak metadata testleri yazıldı ve fail alındı. `metadata.ts` dosyasında doküman kategorisi ve alt kategorinin path `notlar/` klasörüne göre relative olarak bulunmasını ve yazar/başlık çıkarma mantığını içeren özellik implement edildi. Bütün testler başarıyla geçti.
 **Durum:** ✅ Başarılı
+
+## 2026-03-29 23:14 — Ollama Embedding Client Geliştirmesi
+**Task:** Task 5 — Ollama Embedding Client
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `tests/embedder.test.ts`, `src/embedder.ts`
+**Değişiklik:** TDD akışına uygun olarak embedder testleri yazıldı ve fail alındı. `embedder.ts` içerisinde tekli ve toplu (batch) vektör oluşturma fonksiyonları Ollama client (`mxbai-embed-large`) kullanılarak implement edildi. Testlerin tümü başarıyla (PASS) geçti.
+**Durum:** ✅ Başarılı

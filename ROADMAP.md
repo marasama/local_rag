@@ -65,10 +65,10 @@
 
 **Dosyalar:** `src/embedder.ts`, `tests/embedder.test.ts`
 
-- [ ] Embedder testleri yazılacak
-- [ ] `embedder.ts` implement edilecek (tek + batch embedding)
-- [ ] Testler PASS olacak (Ollama çalışır durumda olmalı)
-- [ ] Commit
+- [x] Embedder testleri yazılacak
+- [x] `embedder.ts` implement edilecek (tek + batch embedding)
+- [x] Testler PASS olacak (Ollama çalışır durumda olmalı)
+- [x] Commit
 
 ## Task 6: Qdrant Client
 
