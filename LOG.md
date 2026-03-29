@@ -1,0 +1,52 @@
+# Değişiklik Günlüğü (LOG.md)
+
+> Bu dosya projedeki tüm değişiklikleri kronolojik sırayla takip eder.
+> Her LLM oturumu bu dosyayı güncellemekle yükümlüdür.
+
+---
+
+## 2026-03-29 01:50 — Proje Başlatma
+**Task:** Task 1 — Proje Başlatma
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `package.json`
+**Değişiklik:** `npm init -y` ile Node.js projesi oluşturuldu
+**Durum:** ✅ Başarılı
+
+## 2026-03-29 01:52 — Bağımlılık Kurulumu
+**Task:** Task 1 — Proje Başlatma
+**Model:** Antigravity
+**Dosyalar:** `package.json`, `package-lock.json`
+**Değişiklik:** Runtime bağımlılıkları yüklendi: `pdf-parse`, `ollama`, `@qdrant/js-client-rest`, `@modelcontextprotocol/sdk`, `zod`. Dev bağımlılıkları: `typescript`, `@types/node`, `@types/pdf-parse`, `tsx`
+**Durum:** ✅ Başarılı
+
+## 2026-03-29 01:55 — Konfigürasyon Dosyaları
+**Task:** Task 1 — Proje Başlatma
+**Model:** Antigravity
+**Dosyalar:** `tsconfig.json`, `docker-compose.yml`, `src/config.ts`
+**Değişiklik:** TypeScript konfigürasyonu (ES2022 + Node16), Qdrant Docker Compose dosyası, ve merkezi konfigürasyon dosyası oluşturuldu
+**Durum:** ✅ Başarılı
+
+## 2026-03-29 01:57 — Package.json Güncelleme
+**Task:** Task 1 — Proje Başlatma
+**Model:** Antigravity
+**Dosyalar:** `package.json`
+**Değişiklik:** `"type": "module"` eklendi. Scripts güncellendi: `build`, `ingest`, `mcp`, `test`
+**Durum:** ✅ Başarılı
+
+## 2026-03-29 02:25 — Proje Yönetim Dosyaları
+**Task:** Proje Yönetimi
+**Model:** Antigravity
+**Dosyalar:** `ROADMAP.md`, `RULES.md`, `LOG.md`
+**Değişiklik:** Çoklu LLM işbirliği için proje yönetim dosyaları oluşturuldu: ilerleme takibi (ROADMAP), geliştirme kuralları (RULES), değişiklik günlüğü (LOG)
+**Durum:** ✅ Başarılı
+
+---
+
+### ⏸️ Bekleyen — Altyapı Kurulumu (Manuel)
+**Task:** Task 1 — Proje Başlatma
+**Gerekli Eylemler:**
+1. `sudo systemctl start docker`
+2. `docker compose up -d` (Qdrant)
+3. `curl -fsSL https://ollama.com/install.sh | sh` (Ollama kurulumu)
+4. `ollama pull mxbai-embed-large` (Embedding modeli)
+5. `git init` ile repo başlatma

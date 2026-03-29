@@ -1,0 +1,28 @@
+{
+  "name": "local_rag",
+  "version": "1.0.0",
+  "description": "Local RAG system for academic documents with MCP server",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "ingest": "tsx src/ingest.ts",
+    "mcp": "tsx src/mcp-server.ts",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.28.0",
+    "@qdrant/js-client-rest": "^1.17.0",
+    "ollama": "^0.6.3",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/pdf-parse": "^1.1.5",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
