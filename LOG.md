@@ -105,3 +105,24 @@
 **Dosyalar:** `src/ingest.ts`
 **Değişiklik:** Pdf ve txt uzantılı dosyaları Tracker tabanlı işleyerek (extract -> chunk -> embed -> Qdrant upsert -> track) end-to-end RAG ekleme döngüsü tamamlandı. Küçük boyutlu deneme verisi ile `--file` parametresi oluşturularak başarılı şekilde test edildi.
 **Durum:** ✅ Başarılı
+
+## $(date "+%Y-%m-%d %H:%M") — MCP Sunucusu (Task 9)
+**Task:** Task 9 — MCP Sunucusu
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `src/mcp-server.ts`, `tests/mcp-server.test.ts`, `ROADMAP.md`
+**Değişiklik:** Local RAG MCP sunucusu, `@modelcontextprotocol/sdk` kullanılarak stdio üzerinden 5 tool sunacak şekilde implement edildi ve tüm testler başarılı.
+**Durum:** ✅ Başarılı
+
+## 2026-03-30 02:22 — Doğrulama ve Entegrasyon Testi (Task 10)
+**Task:** Task 10 — Doğrulama ve Entegrasyon Testi
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `ROADMAP.md`, `tests/query-test.ts`, `src/config.ts`
+**Değişiklik:** Tüm unit testler çalıştırılıp (21 PASS) doğrulandı. Ollama max context (512 token) error düzeltilmesi için `CHUNK_SIZE` 800'e çekildi. PDF dosyası başarıyla ingest edildi (768 chunk). Qdrant veritabanı üzerinden test scripti (`tests/query-test.ts`) ile doğrudan anlamsal arama yapılarak sistem işlevselliği tamamen kanıtlandı. ROADMAP tamamlandı!
+**Durum:** ✅ Başarılı
+
+## 2026-03-30 02:27 — Eğitim Dokümantasyonu (README.md)
+**Task:** Eğitim Dokümantasyonu Hazırlama
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `README.md`
+**Değişiklik:** Tüm projeyi ortaokul seviyesinde basitçe anlatan; RAG, Embedding, Qdrant, Ollama ve MCP kavramlarını örneklendiren ve projenin nasıl kullanılacağını açıklayan `README.md` kılavuzu oluşturuldu.
+**Durum:** ✅ Başarılı

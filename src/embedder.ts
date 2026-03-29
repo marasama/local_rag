@@ -1,5 +1,5 @@
 import { Ollama } from 'ollama';
-import { CONFIG } from './config.ts';
+import { CONFIG } from './config.js';
 
 const ollama = new Ollama({ host: CONFIG.OLLAMA_HOST });
 

@@ -19,8 +19,8 @@ export const CONFIG = {
     EMBEDDING_MODEL: "mxbai-embed-large",
 
     // Chunking
-    CHUNK_SIZE: 1500,
-    CHUNK_OVERLAP: 200,
+    CHUNK_SIZE: 800,
+    CHUNK_OVERLAP: 100,
 
     // Ingestion
     BATCH_SIZE: 10,

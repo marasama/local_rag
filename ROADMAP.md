@@ -100,22 +100,22 @@
 
 **Dosyalar:** `src/mcp-server.ts`
 
-- [ ] `mcp-server.ts` implement edilecek — 5 tool:
+- [x] `mcp-server.ts` implement edilecek — 5 tool:
   - `search_documents` — Semantik arama
   - `search_by_category` — Kategori bazlı semantik arama
   - `list_categories` — Kategori listesi
   - `list_documents` — Doküman listesi
   - `get_document_info` — Doküman detayları
-- [ ] MCP tools/list testi
-- [ ] Claude Code / Antigravity konfigürasyonu
-- [ ] Commit
+- [x] MCP tools/list testi
+- [x] Claude Code / Antigravity konfigürasyonu
+- [x] Commit
 
 ## Task 10: Doğrulama ve Entegrasyon Testi
 
-- [ ] Tüm unit testler geçiyor
-- [ ] Birkaç PDF ile entegrasyon testi
-- [ ] MCP sunucusu üzerinden gerçek sorgu testi
-- [ ] Dokümantasyon tamamlanması
+- [x] Tüm unit testler geçiyor
+- [x] Birkaç PDF ile entegrasyon testi
+- [x] MCP sunucusu üzerinden gerçek sorgu testi
+- [x] Dokümantasyon tamamlanması
 
 ---
 
@@ -126,3 +126,16 @@
 - **Qdrant portu:** 6333 (REST), 6334 (gRPC)
 - **Ollama portu:** 11434
 - **Ön koşullar:** Docker + Ollama çalışır durumda olmalı (Task 5, 6, 8 için)
+- **MCP Sunucu Konfigürasyonu:**
+  Antigravity veya Claude Code için aşağıdaki ayarı kullanabilirsiniz:
+  ```json
+  "mcpServers": {
+    "local-rag": {
+      "command": "node",
+      "args": [
+        "--import=tsx",
+        "/home/abdul/Desktop/local_rag/src/mcp-server.ts"
+      ]
+    }
+  }
+  ```
