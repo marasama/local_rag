@@ -1,0 +1,7 @@
+Bu bir test dosyasıdır.
+
+Yapay zeka ve makine öğrenmesi, modern bilgisayar biliminin en önemli alanlarından biridir.
+Derin öğrenme, yapay sinir ağlarının çok katmanlı versiyonlarıdır.
+
+Doğal dil işleme (NLP), bilgisayarların insan dilini anlamasını sağlar.
+Transformatör mimarisi, dikkat mekanizması üzerine kuruludur.

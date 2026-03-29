@@ -27,10 +27,10 @@
 - [x] `docker-compose.yml` oluşturuldu (Qdrant)
 - [x] `src/config.ts` oluşturuldu (tüm konfigürasyon sabitleri)
 - [x] `package.json` güncellendi (`"type": "module"`, scripts eklendi)
-- [ ] Docker başlatılıp Qdrant container'ı ayağa kaldırılacak: `sudo systemctl start docker && docker compose up -d`
-- [ ] Ollama kurulacak: `curl -fsSL https://ollama.com/install.sh | sh`
-- [ ] Model çekilecek: `ollama pull mxbai-embed-large`
-- [ ] Git reposu başlatılacak
+- [x] Docker başlatıldı ve Qdrant container'ı ayağa kaldırıldı (`healthz` OK)
+- [ ] Ollama kurulacak (kullanıcı manuel yapacak): `curl -fsSL https://ollama.com/install.sh | sh`
+- [ ] Model çekilecek (kullanıcı manuel yapacak): `ollama pull mxbai-embed-large`
+- [x] Git reposu başlatıldı (`.gitignore` + initial commit)
 
 ## Task 2: Metin Çıkarıcıları (Extractors)
 

@@ -40,13 +40,18 @@
 **Değişiklik:** Çoklu LLM işbirliği için proje yönetim dosyaları oluşturuldu: ilerleme takibi (ROADMAP), geliştirme kuralları (RULES), değişiklik günlüğü (LOG)
 **Durum:** ✅ Başarılı
 
+## 2026-03-29 20:05 — Docker + Qdrant Kurulumu
+**Task:** Task 1 — Proje Başlatma
+**Model:** Antigravity
+**Dosyalar:** `docker-compose.yml`, `~/.docker/config.json`
+**Değişiklik:** Docker.io kuruldu (docker-compose-plugin çakışması giderildi), daemon başlatıldı ve enable edildi. Qdrant container'ı çekildi ve başlatıldı. `healthz` kontrolü başarılı.
+**Durum:** ✅ Başarılı
+
 ---
 
-### ⏸️ Bekleyen — Altyapı Kurulumu (Manuel)
+### ⏸️ Bekleyen — Ollama Kurulumu (Kullanıcı Manuel Yapacak)
 **Task:** Task 1 — Proje Başlatma
 **Gerekli Eylemler:**
-1. `sudo systemctl start docker`
-2. `docker compose up -d` (Qdrant)
-3. `curl -fsSL https://ollama.com/install.sh | sh` (Ollama kurulumu)
-4. `ollama pull mxbai-embed-large` (Embedding modeli)
-5. `git init` ile repo başlatma
+1. `curl -fsSL https://ollama.com/install.sh | sh`
+2. `ollama pull mxbai-embed-large`
+
