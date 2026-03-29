@@ -83,10 +83,10 @@
 
 **Dosyalar:** `src/tracker.ts`, `tests/tracker.test.ts`
 
-- [ ] Tracker testleri yazılacak
-- [ ] `tracker.ts` implement edilecek (JSON tabanlı, hangi dosyaların işlendiğini takip)
-- [ ] Testler PASS olacak
-- [ ] Commit
+- [x] Tracker testleri yazılacak
+- [x] `tracker.ts` implement edilecek (JSON tabanlı, hangi dosyaların işlendiğini takip)
+- [x] Testler PASS olacak
+- [x] Commit
 
 ## Task 8: Ingestion Pipeline CLI
 

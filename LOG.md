@@ -91,3 +91,10 @@
 **Dosyalar:** `tests/qdrant.test.ts`, `src/qdrant.ts`
 **Değişiklik:** TDD akışına uygun olarak once test senaryoları yazıldı. Daha sonra `setupQdrant`, `upsertPoints` ve `searchPoints` (kategori filtreli) fonksiyonları implement edildi. Bütün testler başarıyla (PASS) geçti.
 **Durum:** ✅ Başarılı
+
+## 2026-03-30 00:05 — Ingestion Tracker Geliştirmesi
+**Task:** Task 7 — Ingestion Tracker
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `tests/tracker.test.ts`, `src/tracker.ts`
+**Değişiklik:** State tabanlı (JSON) işlenen dosyaları takip eden modül için testler yazıldı. Arkasından sınıf bazlı tracker implementasyonu gerçekleştirilip tüm testler başarıyla geçirildi.
+**Durum:** ✅ Başarılı
