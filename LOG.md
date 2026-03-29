@@ -98,3 +98,10 @@
 **Dosyalar:** `tests/tracker.test.ts`, `src/tracker.ts`
 **Değişiklik:** State tabanlı (JSON) işlenen dosyaları takip eden modül için testler yazıldı. Arkasından sınıf bazlı tracker implementasyonu gerçekleştirilip tüm testler başarıyla geçirildi.
 **Durum:** ✅ Başarılı
+
+## 2026-03-30 00:15 — Ingestion Pipeline CLI Geliştirmesi
+**Task:** Task 8 — Ingestion Pipeline CLI
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `src/ingest.ts`
+**Değişiklik:** Pdf ve txt uzantılı dosyaları Tracker tabanlı işleyerek (extract -> chunk -> embed -> Qdrant upsert -> track) end-to-end RAG ekleme döngüsü tamamlandı. Küçük boyutlu deneme verisi ile `--file` parametresi oluşturularak başarılı şekilde test edildi.
+**Durum:** ✅ Başarılı

@@ -92,9 +92,9 @@
 
 **Dosyalar:** `src/ingest.ts`
 
-- [ ] `ingest.ts` implement edilecek (kademeli, batch, ilerleme takibi, hata yönetimi)
-- [ ] Küçük bir alt kümeyle test edilecek: `npm run ingest`
-- [ ] Commit
+- [x] `ingest.ts` implement edilecek (kademeli, batch, ilerleme takibi, hata yönetimi)
+- [x] Küçük bir alt kümeyle test edilecek: `npm run ingest`
+- [x] Commit
 
 ## Task 9: MCP Sunucusu
 
