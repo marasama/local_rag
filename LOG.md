@@ -49,9 +49,24 @@
 
 ---
 
-### ⏸️ Bekleyen — Ollama Kurulumu (Kullanıcı Manuel Yapacak)
+## 2026-03-29 22:14 — Ollama Kurulumu + Model
 **Task:** Task 1 — Proje Başlatma
-**Gerekli Eylemler:**
-1. `curl -fsSL https://ollama.com/install.sh | sh`
-2. `ollama pull mxbai-embed-large`
+**Model:** Kullanıcı (manuel)
+**Dosyalar:** —
+**Değişiklik:** Ollama kuruldu ve `mxbai-embed-large` modeli çekildi.
+**Durum:** ✅ Başarılı
 
+
+## $(date "+%Y-%m-%d %H:%M") — Extractor Modüllerinin Yazılması
+**Task:** Task 2 — Metin Çıkarıcıları (Extractors)
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `tests/extractors.test.ts`, `src/extractors/pdf-extractor.ts`, `src/extractors/txt-extractor.ts`
+**Değişiklik:** TDD akışına uygun olarak önce extractor testleri yazıldı ve fail alındı. Ardından pdf-parse (v2) ile PDF çıkarma işlemi yapıldı ve txt extractor eklendi. Testlerin tümü başarıyla geçti.
+**Durum:** ✅ Başarılı
+
+## 2026-03-29 22:50 — Metin Parçalayıcı (Chunker) Geliştirmesi
+**Task:** Task 3 — Metin Parçalayıcı (Chunker)
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `tsconfig.json`, `tests/chunker.test.ts`, `src/chunker.ts`
+**Değişiklik:** TDD akışına uygun olarak chunker testleri yazıldı ve fail alındı. `chunker.ts` çift yeni satır, yeni satır, nokta veya boşlukları baz alarak metni bölme mantığıyla implement edildi. Type error (`node:fs/promises`) çözümü için `tsconfig.json`'a `types: ["node"]` eklendi. Bütün testler başarıyla geçti.
+**Durum:** ✅ Başarılı

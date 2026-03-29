@@ -28,29 +28,29 @@
 - [x] `src/config.ts` oluşturuldu (tüm konfigürasyon sabitleri)
 - [x] `package.json` güncellendi (`"type": "module"`, scripts eklendi)
 - [x] Docker başlatıldı ve Qdrant container'ı ayağa kaldırıldı (`healthz` OK)
-- [ ] Ollama kurulacak (kullanıcı manuel yapacak): `curl -fsSL https://ollama.com/install.sh | sh`
-- [ ] Model çekilecek (kullanıcı manuel yapacak): `ollama pull mxbai-embed-large`
+- [x] Ollama kuruldu (kullanıcı manuel yaptı)
+- [x] Model çekildi: `mxbai-embed-large` (kullanıcı manuel yaptı)
 - [x] Git reposu başlatıldı (`.gitignore` + initial commit)
 
 ## Task 2: Metin Çıkarıcıları (Extractors)
 
 **Dosyalar:** `src/extractors/pdf-extractor.ts`, `src/extractors/txt-extractor.ts`, `tests/extractors.test.ts`
 
-- [ ] Extractor testleri yazılacak
-- [ ] Testler çalıştırılıp FAIL alınacak
-- [ ] `pdf-extractor.ts` implement edilecek (sayfa bazlı metin çıkarma + metadata)
-- [ ] `txt-extractor.ts` implement edilecek
-- [ ] Testler PASS olacak
-- [ ] Commit
+- [x] Extractor testleri yazılacak
+- [x] Testler çalıştırılıp FAIL alınacak
+- [x] `pdf-extractor.ts` implement edilecek (sayfa bazlı metin çıkarma + metadata)
+- [x] `txt-extractor.ts` implement edilecek
+- [x] Testler PASS olacak
+- [x] Commit
 
 ## Task 3: Metin Parçalayıcı (Chunker)
 
 **Dosyalar:** `src/chunker.ts`, `tests/chunker.test.ts`
 
-- [ ] Chunker testleri yazılacak
-- [ ] `chunker.ts` implement edilecek (1500 char chunk, 200 char overlap, paragraf/cümle sınırı)
-- [ ] Testler PASS olacak
-- [ ] Commit
+- [x] Chunker testleri yazılacak
+- [x] `chunker.ts` implement edilecek (1500 char chunk, 200 char overlap, paragraf/cümle sınırı)
+- [x] Testler PASS olacak
+- [x] Commit
 
 ## Task 4: Metadata Çıkarıcı
 
