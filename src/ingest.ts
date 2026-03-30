@@ -28,16 +28,16 @@ async function walkDir(dir: string): Promise<string[]> {
     return files;
 }
 
-export async function processFile(filePath: string, tracker: Tracker): Promise<"processed" | "skipped" | "error"> {
+export async function processFile(filePath: string, tracker: Tracker, progressPrefix: string = ""): Promise<"processed" | "skipped" | "error"> {
     const stat = await fs.stat(filePath);
     const modifiedTime = stat.mtimeMs;
 
     if (await tracker.isProcessed(filePath, modifiedTime)) {
-        console.log(`[SKIP] Already processed: ${filePath}`);
+        console.log(`${progressPrefix}[SKIP] Already processed: ${filePath}`);
         return "skipped";
     }
 
-    console.log(`[START] Processing: ${filePath}`);
+    console.log(`${progressPrefix}[START] Processing: ${filePath}`);
     const ext = path.extname(filePath).toLowerCase();
 
     try {
@@ -52,7 +52,7 @@ export async function processFile(filePath: string, tracker: Tracker): Promise<"
 
         const chunks = chunkText(extractResult.text);
         if (chunks.length === 0) {
-            console.log(`[SKIP] No text found in: ${filePath}`);
+            console.log(`${progressPrefix}[SKIP] No text found in: ${filePath}`);
             await tracker.markProcessed(filePath, modifiedTime, 0);
             return "processed";
         }
@@ -97,12 +97,12 @@ export async function processFile(filePath: string, tracker: Tracker): Promise<"
 
         await tracker.markProcessed(filePath, modifiedTime, chunks.length);
 
-        console.log(`[DONE] Indexed ${chunks.length} chunks for: ${filePath}`);
+        console.log(`${progressPrefix}[DONE] Indexed ${chunks.length} chunks for: ${filePath}`);
         return "processed";
     } catch (e: any) {
-        console.error(`[ERROR] Failed to process ${filePath}:`, e.message);
+        console.error(`${progressPrefix}[ERROR] Failed to process ${filePath}:`, e.message);
         if (e.stack) console.error(e.stack);
-        if (e.cause) console.error('[ERROR] Cause:', e.cause);
+        if (e.cause) console.error(`${progressPrefix}[ERROR] Cause:`, e.cause);
         return "error";
     }
 }
@@ -149,13 +149,15 @@ async function main() {
     const limitArg = process.argv.find(arg => arg.startsWith("--limit="));
     const limit = limitArg ? parseInt(limitArg.split("=")[1]) : undefined;
 
-    for (const file of targetFiles) {
+    for (let i = 0; i < targetFiles.length; i++) {
+        const file = targetFiles[i];
         if (limit && report.processed >= limit) {
             console.log(`[INFO] Reached limit of ${limit} processed files. Stopping.`);
             break;
         }
 
-        const result = await processFile(file, tracker);
+        const progressPrefix = `[${i + 1}/${targetFiles.length}] `;
+        const result = await processFile(file, tracker, progressPrefix);
         report[result]++;
     }
 
