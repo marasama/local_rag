@@ -117,6 +117,12 @@
 - [x] MCP sunucusu üzerinden gerçek sorgu testi
 - [x] Dokümantasyon tamamlanması
 
+## Task 11: Performans Optimizasyonları
+
+- [x] `src/config.ts`'de `BATCH_SIZE` değeri 50'ye çıkarılarak Qdrant'a toplu yazma hızı artırıldı.
+- [x] `src/embedder.ts`'deki ardışık döngü `Promise.all` ile değiştirilerek paralel embedding işleme (concurrency) eklendi.
+- [x] Kullanıcının cihazı (RTX 3050 Ti, i7-11800H) için gerekli yerel Ollama konfigürasyonu (`OLLAMA_NUM_PARALLEL`, `OLLAMA_KEEP_ALIVE`) belirlendi.
+
 ---
 
 ## Notlar

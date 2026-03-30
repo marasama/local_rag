@@ -57,7 +57,8 @@ export async function processFile(filePath: string, tracker: Tracker): Promise<"
             return "processed";
         }
 
-        const qdrantPoints: Point[] = [];
+        let qdrantPoints: Point[] = [];
+        const QDRANT_BATCH_SIZE = 100;
 
         // Batch embedding to avoid overwhelming LLM API memory
         for (let i = 0; i < chunks.length; i += CONFIG.BATCH_SIZE) {
@@ -78,15 +79,30 @@ export async function processFile(filePath: string, tracker: Tracker): Promise<"
                     }
                 });
             }
+
+            if (qdrantPoints.length >= QDRANT_BATCH_SIZE) {
+                await upsertPoints(CONFIG.COLLECTION_NAME, qdrantPoints);
+                qdrantPoints = [];
+            }
+
+            // Small delay between batches to give Ollama breathing room
+            if (i + CONFIG.BATCH_SIZE < chunks.length) {
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
         }
 
-        await upsertPoints(CONFIG.COLLECTION_NAME, qdrantPoints);
+        if (qdrantPoints.length > 0) {
+            await upsertPoints(CONFIG.COLLECTION_NAME, qdrantPoints);
+        }
+
         await tracker.markProcessed(filePath, modifiedTime, chunks.length);
 
         console.log(`[DONE] Indexed ${chunks.length} chunks for: ${filePath}`);
         return "processed";
     } catch (e: any) {
         console.error(`[ERROR] Failed to process ${filePath}:`, e.message);
+        if (e.stack) console.error(e.stack);
+        if (e.cause) console.error('[ERROR] Cause:', e.cause);
         return "error";
     }
 }

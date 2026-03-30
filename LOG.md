@@ -126,3 +126,31 @@
 **Dosyalar:** `README.md`
 **Değişiklik:** Tüm projeyi ortaokul seviyesinde basitçe anlatan; RAG, Embedding, Qdrant, Ollama ve MCP kavramlarını örneklendiren ve projenin nasıl kullanılacağını açıklayan `README.md` kılavuzu oluşturuldu.
 **Durum:** ✅ Başarılı
+
+## 2026-03-30 16:21 — Performans Optimizasyonları (Task 11)
+**Task:** Task 11 — Performans Optimizasyonları
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `src/embedder.ts`, `src/config.ts`, `ROADMAP.md`
+**Değişiklik:** Ingestion sürecini hatırı sayılır derecede hızlandırmak için `embedder.ts` dosyasına `Promise.all()` tabanlı eşzamanlı istek altyapısı kuruldu. Ağ yükünü azaltmak ve Qdrant veritabanını optimize etmek için `config.ts` dosyasında `BATCH_SIZE` sabiti 50'ye yükseltildi. Tüm değişiklikler test edildi ve başarıyla çalışıyor.
+**Durum:** ✅ Başarılı
+
+## 2026-03-30 18:35 — Qdrant EPIPE Error Fix
+**Task:** Hata Giderme (Qdrant EPIPE/fetch failed)
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `src/qdrant.ts`
+**Değişiklik:** Qdrant upsert işlemi sırasında connection pool'un idle bağlantıları kapatması sonucu oluşan `EPIPE` ve `fetch failed` hataları için `upsertPoints` fonksiyonuna 3 denemelik (retry) ve catch/sabit beklemeli hata yakalama mekanizması eklendi. Testler başarıyla geçti.
+**Durum:** ✅ Başarılı
+
+## 2026-03-30 18:49 — Ingestion Hızı Optimizasyonu
+**Task:** Performans Optimizasyonları (Task 11)
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `src/embedder.ts`, `src/qdrant.ts`
+**Değişiklik:** Ollama API'sinin yerel batch desteğinden (`ollama.embed({ input: string[] })`) faydalanmak için `generateEmbeddings` fonksiyonu yeniden yazıldı, hata durumunda ardışık işlemeye düşecek şekilde tasarlandı. Qdrant `upsertPoints` işlemindeki `wait: true` bayrağı `false` yapılarak Qdrant'ın diske yazmayı beklemeden yanıt dönmesi sağlandı. Testler doğrulandı.
+**Durum:** ✅ Başarılı
+
+## 2026-03-30 18:52 — VRAM Kullanımı Maksimizasyonu
+**Task:** Performans Optimizasyonları (Task 11)
+**Model:** Antigravity (Google DeepMind)
+**Dosyalar:** `src/config.ts`
+**Değişiklik:** Ollama native batching (ggml GPU tensors) kapasitesinden tam yararlanmak ve 4GB VRAM kullanımını artırmak için `BATCH_SIZE` değeri 100'e çıkarıldı. Bu sayede Ollama, vektörleri çok daha verimli hesaplayıp ekran kartını tam kapasitede çalıştıracak.
+**Durum:** ✅ Başarılı

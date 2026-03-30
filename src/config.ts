@@ -19,10 +19,10 @@ export const CONFIG = {
     EMBEDDING_MODEL: "mxbai-embed-large",
 
     // Chunking
-    CHUNK_SIZE: 800,
-    CHUNK_OVERLAP: 100,
+    CHUNK_SIZE: 400,
+    CHUNK_OVERLAP: 50,
 
     // Ingestion
-    BATCH_SIZE: 10,
+    BATCH_SIZE: 100,
     SUPPORTED_EXTENSIONS: [".pdf", ".txt"],
 } as const;
